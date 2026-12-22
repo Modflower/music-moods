@@ -39,7 +39,6 @@ import net.minecraft.world.inventory.Slot;
 #else
 import org.jspecify.annotations.Nullable;
 #endif
-import org.spongepowered.asm.mixin.Debug;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -51,7 +50,6 @@ import org.spongepowered.asm.mixin.injection.Slice;
  * @author Ampflower
  * @since 0.6.12
  **/
-@Debug(export = true)
 @Mixin(AbstractContainerScreen.class)
 public class MixinAbstractContainerScreen {
 	@Unique
@@ -120,8 +118,6 @@ public class MixinAbstractContainerScreen {
 		#if !MC_26_2_OR_OLDER && MC_26_3_OR_OLDER
 		final int button = event.button();
 		#endif
-
-		System.out.println("button : " + button);
 
 		// General fast path
 		if (level == null
