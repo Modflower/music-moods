@@ -618,8 +618,23 @@ public abstract class MixinMusicManager implements MusicHandler, Debuggable {
 
 		final var instLocation = #if (MC_1_21_11_OR_NEWER) instance.identifier #else instance.location #endif ;
 
+		#if MC_26_4_OR_NEWER
+		boolean soundExists = true;
+		try {
+			instance.getSound();
+		} catch (NullPointerException e) {
+			soundExists = false;
+		}
+		/*
+		 This feels wrong; I don't like calling this in more than one place.
+		 To avoid this, I've added the above check, and hopefully it will be sufficient.
+		 - SkyNotTheLimit
+		 */
+		if (!soundExists || !instance.resolveAndSelectSound(minecraft.getSoundManager())) {
+		#else
 		final Sound sound = instance.getSound();
 		if (sound == null) {
+		#endif
 			if (waitWhatWhatAreYouDoing.add(Map.entry(instance.getClass(), instLocation))) {
 				logger.warn("Non-compliant sound instance! Returned null sound?");
 				logger.warn("{} => {}, {}", instance, instance.getClass(), instLocation);
@@ -627,6 +642,10 @@ public abstract class MixinMusicManager implements MusicHandler, Debuggable {
 			}
 			return false;
 		}
+
+		#if MC_26_4_OR_NEWER
+		final Sound sound = instance.getSound();
+		#endif
 
 		if (instLocation.equals(musicLocation)) {
 			this.currentCompatibleLocation = musicLocation;
@@ -778,7 +797,11 @@ public abstract class MixinMusicManager implements MusicHandler, Debuggable {
 		this.currentGain = volume;
 		#endif
 
+		#if MC_26_4_OR_NEWER
+		if (!this.currentMusic.resolveAndSelectSound(minecraft.getSoundManager())) {
+		#else
 		if (this.currentMusic.getSound() == SoundManager.EMPTY_SOUND) {
+		#endif
 			return;
 		}
 
