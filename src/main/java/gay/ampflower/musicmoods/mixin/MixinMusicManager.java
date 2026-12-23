@@ -630,7 +630,7 @@ public abstract class MixinMusicManager implements MusicHandler, Debuggable {
 		 To avoid this, I've added the above check, and hopefully it will be sufficient.
 		 - SkyNotTheLimit
 		 */
-		if (!soundExists || !instance.resolveAndSelectSound(minecraft.getSoundManager())) {
+		if (!soundExists && !instance.resolveAndSelectSound(minecraft.getSoundManager())) {
 		#else
 		final Sound sound = instance.getSound();
 		if (sound == null) {
