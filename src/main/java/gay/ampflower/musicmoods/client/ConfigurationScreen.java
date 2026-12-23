@@ -707,7 +707,25 @@ public class ConfigurationScreen extends SpruceScreen {
 		if (tooltip == null) {
 			return TooltipData.EMPTY;
 		}
+		#if MC_26_4_OR_NEWER
+		var messages = ((AccessorTooltip) tooltip).messages;
+		if (messages == null || messages.isEmpty) {
+			return TooltipData.EMPTY;
+		}
+		if (messages.size() == 1) {
+			return adapt(messages.getFirst());
+		}
+		var builder = TooltipData.builder();
+		for (Component component : messages) {
+			if (component == null) {
+				continue;
+			}
+			builder.text(component);
+		}
+		return builder.build();
+		#else
 		return adapt(((AccessorTooltip) tooltip).message);
+		#endif
 	}
 
 	private static <T> TooltipData adapt(final OptionInstance<T> instance) {

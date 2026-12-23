@@ -7,6 +7,10 @@ import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
+#if MC_26_4_OR_NEWER
+import java.util.List;
+#endif
+
 /**
  * @author Ampflower
  * @since 0.7
@@ -14,7 +18,11 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(Tooltip.class)
 public interface AccessorTooltip {
 	@Accessor
+	#if MC_26_4_OR_NEWER
+	List<Component> getMessages();
+	#else
 	Component getMessage();
+	#endif
 }
 
 #endif
